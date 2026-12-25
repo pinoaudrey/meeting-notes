@@ -59,7 +59,7 @@ final class NotesDraftTests: XCTestCase {
         XCTAssertTrue(NotesDraft.fix(for: "Claude Code isn't installed").contains("claude.com/claude-code"))
         XCTAssertTrue(NotesDraft.fix(for: "Error: usage limit reached").contains("resets"))
         XCTAssertTrue(NotesDraft.fix(for: "error: unknown option '--safe-mode'").contains("claude update"))
-        XCTAssertTrue(NotesDraft.fix(for: "Next Meeting couldn't make a scratch file in /tmp").contains("disk space"))
+        XCTAssertTrue(NotesDraft.fix(for: "Meeting Notes couldn't make a scratch file in /tmp").contains("disk space"))
         XCTAssertTrue(NotesDraft.fix(for: "something new").contains("Try again"))
     }
 

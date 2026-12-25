@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Next Meeting.app into build/ from the SwiftPM release binary.
+# Builds Meeting Notes.app into build/ from the SwiftPM release binary.
 #
 #   ./make-app.sh                            the app to install
 #   ./make-app.sh --record-check             adds the --record-check mode, for a test run only
@@ -16,17 +16,17 @@ for arg in "$@"; do
     *) echo "Unknown option: $arg. Use --record-check or --allow-bundle-id-signing." >&2; exit 2 ;;
   esac
 done
-IDENTITY="${NEXT_MEETING_SIGNING_IDENTITY:-Next Meeting Local}"
+IDENTITY="${MEETING_NOTES_SIGNING_IDENTITY:-Meeting Notes Local}"
 
 # The check build gets its own name and bundle id, so its grants stay apart
 # from the app's: while it is on disk, any local program could start it and
 # record. Delete it after the check.
 if [ "$RECORD_CHECK" = 1 ]; then
-  NAME="Next Meeting Check"
-  BUNDLE_ID="local.next-meeting-recorder.check"
+  NAME="Meeting Notes Check"
+  BUNDLE_ID="local.meeting-notes.check"
 else
-  NAME="Next Meeting"
-  BUNDLE_ID="local.next-meeting-recorder"
+  NAME="Meeting Notes"
+  BUNDLE_ID="local.meeting-notes"
 fi
 
 if [ "$RECORD_CHECK" = 1 ]; then
@@ -39,7 +39,7 @@ APP="build/$NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 mkdir -p "$APP/Contents/Resources"
-cp .build/release/NextMeeting "$APP/Contents/MacOS/NextMeeting"
+cp .build/release/NextMeeting "$APP/Contents/MacOS/MeetingNotes"
 # actool turns the .icon into Assets.car (the macOS 26+ glass icon) plus an
 # AppIcon.icns fallback for older systems.
 xcrun actool Resources/AppIcon.icon --compile "$APP/Contents/Resources" \
@@ -58,7 +58,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>$NAME</string>
   <key>CFBundleDisplayName</key><string>$NAME</string>
   <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
-  <key>CFBundleExecutable</key><string>NextMeeting</string>
+  <key>CFBundleExecutable</key><string>MeetingNotes</string>
   <key>CFBundleVersion</key><string>$BUILD_NUMBER</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -69,11 +69,11 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSCalendarsFullAccessUsageDescription</key>
-  <string>Next Meeting shows your next event in the menu bar and reminds you a minute before it starts.</string>
+  <string>Meeting Notes shows your next event in the menu bar and reminds you a minute before it starts.</string>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Next Meeting records your voice when you press Record. The audio stays on this Mac.</string>
+  <string>Meeting Notes records your voice when you press Record. The audio stays on this Mac.</string>
   <key>NSAudioCaptureUsageDescription</key>
-  <string>Next Meeting records all sound your Mac plays while you record, such as the other side of a call. The audio stays on this Mac.</string>
+  <string>Meeting Notes records all sound your Mac plays while you record, such as the other side of a call. The audio stays on this Mac.</string>
 </dict>
 </plist>
 PLIST
@@ -106,7 +106,7 @@ No code-signing certificate named "$IDENTITY" is in your keychain. Create it onc
   2. Name: $IDENTITY. Identity Type: Self Signed Root. Certificate Type: Code Signing. Click Create.
   3. Double-click the new certificate. Under Trust, set Code Signing to Always Trust.
   4. Run ./make-app.sh again. When codesign asks to use the key, Allow is the safest
-     choice. Always Allow stops the prompt, but then any program you run can sign as Next Meeting.
+     choice. Always Allow stops the prompt, but then any program you run can sign as Meeting Notes.
   5. Before you open the new build, run: tccutil reset All $BUNDLE_ID
      Old grants keep the old, weaker signature check until you reset them.
      macOS then asks for Calendar, Microphone, and System Audio access once more.

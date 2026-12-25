@@ -12,12 +12,12 @@ public final class SystemAudioRecorder {
     /// One stable aggregate UID, with one fallback, so a crash cannot leave a
     /// trail of private aggregate devices in the audio server's settings.
     private static let aggregateUIDs = [
-        "local.next-meeting-recorder.system-tap",
-        "local.next-meeting-recorder.system-tap-fallback",
+        "local.meeting-notes.system-tap",
+        "local.meeting-notes.system-tap-fallback",
     ]
 
     private let writer: TrackWriter
-    private let ioQueue = DispatchQueue(label: "next-meeting.system-audio.io", qos: .userInitiated)
+    private let ioQueue = DispatchQueue(label: "meeting-notes.system-audio.io", qos: .userInitiated)
     private var tapID = AudioObjectID(kAudioObjectUnknown)
     private var tapUID = ""
     private var aggregateID = AudioObjectID(kAudioObjectUnknown)
@@ -62,7 +62,7 @@ public final class SystemAudioRecorder {
     private func createTap() throws {
         let ownProcess = Self.ownProcessObject().map { [$0] } ?? []
         let description = CATapDescription(stereoGlobalTapButExcludeProcesses: ownProcess)
-        description.name = "Next Meeting system audio"
+        description.name = "Meeting Notes system audio"
         description.isPrivate = true
         description.muteBehavior = .unmuted
         var id = AudioObjectID(kAudioObjectUnknown)
@@ -88,7 +88,7 @@ public final class SystemAudioRecorder {
         var lastStatus: OSStatus = noErr
         for uid in Self.aggregateUIDs {
             let description: [String: Any] = [
-                kAudioAggregateDeviceNameKey: "Next Meeting system audio",
+                kAudioAggregateDeviceNameKey: "Meeting Notes system audio",
                 kAudioAggregateDeviceUIDKey: uid,
                 kAudioAggregateDeviceIsPrivateKey: true,
                 kAudioAggregateDeviceTapListKey: [

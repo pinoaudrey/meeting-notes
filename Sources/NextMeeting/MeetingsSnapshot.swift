@@ -2,13 +2,13 @@ import AppKit
 import NextMeetingCore
 import SwiftUI
 
-/// `NextMeeting --render-meetings <dir>` draws the meetings window offscreen
+/// `MeetingNotes --render-meetings <dir>` draws the meetings window offscreen
 /// from made-up meetings in a temporary folder. It reads no real meeting.
 @MainActor
 enum MeetingsSnapshot {
     static func run(outputDirectory: String) {
         _ = NSApplication.shared
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("next-meeting-window-\(UUID().uuidString)")
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("meeting-notes-window-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: root) }
         do {
             try seed(root)

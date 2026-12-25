@@ -2,13 +2,13 @@ import Foundation
 import NextMeetingCore
 import UserNotifications
 
-/// `NextMeeting --sample` prints the label and today's agenda headlessly,
+/// `MeetingNotes --sample` prints the label and today's agenda headlessly,
 /// so the real calendar data can be checked without opening the panel.
 enum SampleCLI {
     static func run() {
         let source = CalendarSource()
         guard source.hasAccess else {
-            print("No calendar access. Launch Next Meeting.app once and allow access.")
+            print("No calendar access. Launch Meeting Notes.app once and allow access.")
             exit(1)
         }
         let now = Date()

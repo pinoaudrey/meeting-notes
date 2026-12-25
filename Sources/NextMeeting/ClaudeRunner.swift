@@ -23,7 +23,7 @@ enum ClaudeRunner {
     static func run(input: String) async -> Outcome {
         let home = FileManager.default.homeDirectoryForCurrentUser
         guard let claude = NotesDraft.claudePath(home: home) else {
-            return .failed(reason: "Claude Code isn't installed where Next Meeting looks (\(NotesDraft.candidates(home: home)[0]))")
+            return .failed(reason: "Claude Code isn't installed where Meeting Notes looks (\(NotesDraft.candidates(home: home)[0]))")
         }
         running.stopAllWhenTheAppQuits()
         return await withCheckedContinuation { continuation in
@@ -37,8 +37,8 @@ enum ClaudeRunner {
         // An empty folder of the app's own, not the meetings root: Claude
         // Code reads project files from its working folder.
         let workFolder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Next Meeting/claude-run")
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("next-meeting-\(UUID().uuidString)")
+            .appendingPathComponent("Meeting Notes/claude-run")
+        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("meeting-notes-\(UUID().uuidString)")
         let inputURL = scratch.appendingPathExtension("in")
         let outputURL = scratch.appendingPathExtension("out")
         let errorURL = scratch.appendingPathExtension("err")
@@ -51,7 +51,7 @@ enum ClaudeRunner {
         do {
             try FileManager.default.createDirectory(at: workFolder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         } catch {
-            return .failed(reason: "Next Meeting couldn't make \(workFolder.path) (\(error.localizedDescription))")
+            return .failed(reason: "Meeting Notes couldn't make \(workFolder.path) (\(error.localizedDescription))")
         }
         // Files, not pipes: a long transcript or reply can fill a pipe's
         // buffer and stall the run.
@@ -61,7 +61,7 @@ enum ClaudeRunner {
               let source = try? FileHandle(forReadingFrom: inputURL),
               let output = try? FileHandle(forWritingTo: outputURL),
               let errors = try? FileHandle(forWritingTo: errorURL) else {
-            return .failed(reason: "Next Meeting couldn't make a scratch file in \(scratch.deletingLastPathComponent().path)")
+            return .failed(reason: "Meeting Notes couldn't make a scratch file in \(scratch.deletingLastPathComponent().path)")
         }
         handles = [source, output, errors]
 
@@ -85,7 +85,7 @@ enum ClaudeRunner {
         defer { running.remove(process) }
         if done.wait(timeout: .now() + timeLimit) == .timedOut {
             stop(process, done: done)
-            return .failed(reason: "Claude took more than \(Int(timeLimit / 60)) minutes, so Next Meeting stopped the run")
+            return .failed(reason: "Claude took more than \(Int(timeLimit / 60)) minutes, so Meeting Notes stopped the run")
         }
         let reply = (try? String(contentsOf: outputURL, encoding: .utf8)) ?? ""
         guard process.terminationStatus == 0 else {

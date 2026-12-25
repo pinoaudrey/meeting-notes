@@ -136,7 +136,7 @@ struct AgendaView: View {
 
     private var accessCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Next Meeting needs access to your calendars")
+            Text("Meeting Notes needs access to your calendars")
                 .font(Theme.Font.cardTitle)
                 .foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
@@ -232,7 +232,7 @@ struct AgendaView: View {
                     : "Record without a calendar event: a call, an in-person talk, or a voice note")
                 Button("Quit") { NSApplication.shared.terminate(nil) }
                     .buttonStyle(ThemeButtonStyle(.secondary))
-                    .help("Quit Next Meeting")
+                    .help("Quit Meeting Notes")
             }
         }
         .padding(10)

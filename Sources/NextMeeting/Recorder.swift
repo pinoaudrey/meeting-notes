@@ -116,7 +116,7 @@ final class Recorder: ObservableObject {
         guard await microphoneAllowed() else {
             post(Notice(
                 topic: .starting,
-                message: "Next Meeting can't use the microphone. Allow it in Privacy & Security, then press Record again.",
+                message: "Meeting Notes can't use the microphone. Allow it in Privacy & Security, then press Record again.",
                 isProblem: true, actions: [.openMicrophoneSettings]
             ))
             return
@@ -144,7 +144,7 @@ final class Recorder: ObservableObject {
             micOnly.recordSystemAudio = false
             post(Notice(
                 topic: .starting,
-                message: "Next Meeting can't record the call audio. Allow it under Screen & System Audio Recording, "
+                message: "Meeting Notes can't record the call audio. Allow it under Screen & System Audio Recording, "
                     + "then press Record again. Or record your mic only.",
                 isProblem: true, actions: [.openSystemAudioSettings, .recordMicOnly(micOnly)]
             ))
@@ -152,7 +152,7 @@ final class Recorder: ObservableObject {
             post(Notice(
                 topic: .starting,
                 message: "Recording didn't start: \(error.localizedDescription) "
-                    + "Press Try again. If it fails again, quit and reopen Next Meeting.",
+                    + "Press Try again. If it fails again, quit and reopen Meeting Notes.",
                 isProblem: true, actions: [.tryAgain(request)]
             ))
         }
@@ -517,7 +517,7 @@ extension Recorder {
         recording: Bool, transcribing: [String], modelProgress: Double?, notices: [Notice], meetings: [MeetingSummary] = [],
         recordingTitle: String = "Product sync"
     ) -> Recorder {
-        let recorder = Recorder(root: FileManager.default.temporaryDirectory.appendingPathComponent("next-meeting-snapshot"), resume: false)
+        let recorder = Recorder(root: FileManager.default.temporaryDirectory.appendingPathComponent("meeting-notes-snapshot"), resume: false)
         recorder.isSnapshot = true
         if recording {
             recorder.phase = .recording(title: recordingTitle, started: Date())

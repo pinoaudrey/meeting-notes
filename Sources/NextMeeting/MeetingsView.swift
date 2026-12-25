@@ -32,7 +32,7 @@ struct MeetingsView: View {
             Text(model.hasMeetings ? "Choose a meeting" : "No recordings yet")
                 .font(.headline)
             if !model.hasMeetings {
-                Text("Press Record in the Next Meeting menu bar panel to record your first meeting.")
+                Text("Press Record in the Meeting Notes menu bar panel to record your first meeting.")
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }

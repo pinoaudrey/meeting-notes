@@ -2,7 +2,7 @@ import AppKit
 import NextMeetingCore
 import SwiftUI
 
-/// `NextMeeting --render-panel <dir>` draws the panel and the Settings
+/// `MeetingNotes --render-panel <dir>` draws the panel and the Settings
 /// window offscreen to PNGs, from a made-up day. It reads no calendar and
 /// no real meeting, so it needs no permission.
 @MainActor
@@ -19,7 +19,7 @@ enum PanelSnapshot {
         }
         func meeting(_ title: String, _ start: Date, _ status: MeetingStatus, event: String? = nil) -> MeetingSummary {
             MeetingSummary(
-                folder: MeetingFolder(url: URL(fileURLWithPath: "/tmp/next-meeting-snapshot/\(title)")),
+                folder: MeetingFolder(url: URL(fileURLWithPath: "/tmp/meeting-notes-snapshot/\(title)")),
                 record: MeetingRecord(title: title, start: start, kind: .call, calendarEventID: event, status: status)
             )
         }
@@ -41,7 +41,7 @@ enum PanelSnapshot {
         ]
         let problem = Recorder.Notice(
             topic: .starting,
-            message: "Next Meeting can't record the call audio. Allow it under Screen & System Audio Recording, "
+            message: "Meeting Notes can't record the call audio. Allow it under Screen & System Audio Recording, "
                 + "then press Record again. Or record your mic only.",
             isProblem: true,
             actions: [.openSystemAudioSettings, .recordMicOnly(Recorder.Request(title: "", kind: .call, calendarEventID: nil, attendees: []))]

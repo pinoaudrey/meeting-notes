@@ -70,7 +70,7 @@ public enum MeetingPipeline {
         } catch {
             record.status = .failed
             record.problem = "Transcription failed: \(error.localizedDescription) "
-                + "The recording is kept. Choose Retry in the Next Meeting panel."
+                + "The recording is kept. Choose Retry in the Meeting Notes panel."
             try? folder.writeRecord(record)
             throw error
         }

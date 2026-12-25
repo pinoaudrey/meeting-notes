@@ -2,7 +2,7 @@ import Foundation
 
 /// Rate-limits the visibility probe, whose CGWindowList call copies metadata
 /// for every window on the system and therefore scales with total window
-/// count. Probing every tick made Next Meeting's own CPU climb exactly when the
+/// count. Probing every tick made the app's own CPU climb exactly when the
 /// machine was busiest.
 ///
 /// The hidden state only changes when the label's width changes or the menu

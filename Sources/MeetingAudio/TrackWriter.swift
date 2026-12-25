@@ -28,7 +28,7 @@ public final class TrackWriter: @unchecked Sendable {
     private var pausedAt: TimeInterval?
 
     public init(url: URL, label: String) throws {
-        queue = DispatchQueue(label: "next-meeting.track.\(label)")
+        queue = DispatchQueue(label: "meeting-notes.track.\(label)")
         guard let format = AVAudioFormat(
             commonFormat: .pcmFormatFloat32, sampleRate: Self.sampleRate, channels: 1, interleaved: false
         ) else { throw RecorderError.formatUnavailable }
@@ -193,9 +193,9 @@ public enum RecorderError: LocalizedError {
         case .formatUnavailable:
             "The audio format is unavailable."
         case .microphoneDenied:
-            "Next Meeting can't use the microphone."
+            "Meeting Notes can't use the microphone."
         case .systemAudio(let step, let status):
-            "Next Meeting can't record system audio (\(step) failed, status \(status))."
+            "Meeting Notes can't record system audio (\(step) failed, status \(status))."
         }
     }
 }

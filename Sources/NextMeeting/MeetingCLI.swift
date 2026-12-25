@@ -39,7 +39,7 @@ enum MeetingCLI {
                 return 0
             } catch {
                 print("Transcription failed: \(error.localizedDescription)")
-                print("Fix the cause, then run: NextMeeting --transcribe \(folder.url.path)")
+                print("Fix the cause, then run: MeetingNotes --transcribe \(folder.url.path)")
                 return 1
             }
         }
@@ -70,7 +70,7 @@ enum MeetingCLI {
                 return 0
             } catch {
                 lines.append("record check failed: \(error.localizedDescription)")
-                lines.append("Fix: allow Microphone and Screen & System Audio Recording for Next Meeting in "
+                lines.append("Fix: allow Microphone and Screen & System Audio Recording for Meeting Notes in "
                     + "System Settings › Privacy & Security, then run the check again.")
                 return 1
             }

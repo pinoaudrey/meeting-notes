@@ -20,8 +20,8 @@ jobs:
       - name: Draw the windows
         run: |
           mkdir -p build/screens
-          "build/Next Meeting.app/Contents/MacOS/NextMeeting" --render-panel build/screens
-          "build/Next Meeting.app/Contents/MacOS/NextMeeting" --render-meetings build/screens
+          "build/Meeting Notes.app/Contents/MacOS/MeetingNotes" --render-panel build/screens
+          "build/Meeting Notes.app/Contents/MacOS/MeetingNotes" --render-meetings build/screens
       - uses: actions/upload-artifact@v4
         with:
           name: screens

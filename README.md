@@ -1,4 +1,4 @@
-# Next Meeting
+# Meeting Notes
 
 A macOS menu bar app that shows your next calendar event, records meetings on
 demand, transcribes them on your Mac, and drafts notes with Claude when you
@@ -34,8 +34,8 @@ works without it.
    ```bash
    ./make-app.sh --allow-bundle-id-signing
    mkdir -p ~/Applications
-   cp -R "build/Next Meeting.app" ~/Applications/
-   open ~/Applications/"Next Meeting.app"
+   cp -R "build/Meeting Notes.app" ~/Applications/
+   open ~/Applications/"Meeting Notes.app"
    ```
 
 2. Allow Calendar and Notifications when macOS asks. The first recording asks
@@ -100,5 +100,6 @@ swift test
 ```
 
 `NextMeetingCore` holds the logic with no Mac frameworks, `MeetingAudio` records
-and transcribes, and `NextMeeting` is the app. `NextMeeting --render-panel <dir>`
-and `--render-meetings <dir>` draw the windows to PNGs from made-up data.
+and transcribes, and `NextMeeting` is the app. Inside the built app,
+`MeetingNotes --render-panel <dir>` and `--render-meetings <dir>` draw the
+windows to PNGs from made-up data.

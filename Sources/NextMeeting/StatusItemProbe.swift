@@ -8,7 +8,7 @@ import CoreGraphics
 /// pairs, and `kCGWindowIsOnscreen` on that pair is the truth. Identifying
 /// *our* pair by name (`kCGWindowName`) isn't reliable permission-free: that
 /// field is redacted for windows we don't own unless the app has Screen
-/// Recording access, which Next Meeting does not request. `kCGWindowOwnerPID` also
+/// Recording access, which Meeting Notes does not request. `kCGWindowOwnerPID` also
 /// doesn't help, since every item's window is owned by Control Center, not
 /// the item's own app.
 ///
