@@ -103,3 +103,7 @@ swift test
 and transcribes, and `NextMeeting` is the app. Inside the built app,
 `MeetingNotes --render-panel <dir>` and `--render-meetings <dir>` draw the
 windows to PNGs from made-up data.
+
+## License
+
+[MIT](LICENSE)
